@@ -1,0 +1,1 @@
+import{n as e}from"./index-DiW-oUnV.js";var t=e;export{t as errorComponent};
