@@ -1,0 +1,88 @@
+Uri: https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\css2
+Content Type: text/css
+
+Uri: https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_d0nNSg.ttf
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\s\plusjakartasans\v12\LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_d0nNSg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUnNSg.ttf
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\s\plusjakartasans\v12\LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUnNSg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_m07NSg.ttf
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\s\plusjakartasans\v12\LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_m07NSg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_qU7NSg.ttf
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\s\plusjakartasans\v12\LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_qU7NSg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_TknNSg.ttf
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\s\plusjakartasans\v12\LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_TknNSg.ttf
+Content Type: font/ttf
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\index.htm
+Content Type: text/html
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/apple-touch-icon.png?v=hxck-store
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\apple-touch-icon.png
+Content Type: image/png
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/arrow-left-1kUVaWHU.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\arrow-left-1kUVaWHU.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/client-ByyI5D0v.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\client-ByyI5D0v.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/hxck-store-logo.png.asset-Dwcibj8l.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\hxck-store-logo.png.asset-Dwcibj8l.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/index-CI2lxaJt.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\index-CI2lxaJt.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/Layout-ClKPG9yN.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\Layout-ClKPG9yN.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/login-C3W0QyKY.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\login-C3W0QyKY.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/productos-WrC8cGlB.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\productos-WrC8cGlB.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/routes-CR_jztPa.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\routes-CR_jztPa.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/star-DA_XysMg.js
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\star-DA_XysMg.js
+Content Type: application/javascript
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/assets/styles-czZxNznc.css
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\assets\styles-czZxNznc.css
+Content Type: text/css
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/favicon.png?v=hxck-store
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\favicon.png
+Content Type: image/png
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/login
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\login.html
+Content Type: text/html
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/productos
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\productos.html
+Content Type: text/html
+
+Uri: https://sensational-croquembouche-f704bf.netlify.app/__l5e/assets-v1/14b07f0b-74b2-4c66-b479-655d9ce5c673/hxck-store-logo.png
+File Name: C:\Downloaded Web Sites\sensational-croquembouche-f704bf.netlify.app\__l5e\assets-v1\14b07f0b-74b2-4c66-b479-655d9ce5c673\hxck-store-logo.png
+Content Type: image/png
+
