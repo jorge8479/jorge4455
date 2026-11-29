@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HXCK CODE MTA:SA — Scripts para MTA:SA</title>
+  <meta name="description" content="Scripts y mapeos para MTA:SA con foto, video de demostración y descarga directa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=hxck-store" />
+  <link rel="apple-touch-icon" type="image/png" href="apple-touch-icon.png?v=hxck-store" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #121216;
+      --card-2: #18181f;
+      --border: #27272f;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --primary: #ef4444;
+      --primary-hover: #dc2626;
+      --discord: #5865f2;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .glow-red { box-shadow: 0 0 24px rgba(239, 68, 68, 0.28); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .brand img {
+      height: 36px;
+      width: 36px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    @media (min-width: 1100px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-discord { background: var(--discord); border-color: var(--discord); color: #fff; font-weight: 600; }
+    .btn-discord:hover { opacity: 0.92; }
+
+    main { flex: 1; width: 100%; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 84px 16px 64px;
+      text-align: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .hero h1 {
+      margin: 22px 0 0;
+      font-size: clamp(42px, 8vw, 84px);
+      line-height: 1.02;
+      font-weight: 800;
+      background: linear-gradient(180deg, #ffffff 0%, #f87171 55%, #dc2626 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 span {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(22px, 4vw, 38px);
+      letter-spacing: 0.28em;
+      color: var(--primary);
+      -webkit-text-fill-color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 22px auto 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .hero-cta {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .section-box {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 56px 16px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      margin: 0 0 36px;
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .service-card h3 { margin: 18px 0 8px; font-size: 18px; }
+    .service-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    .faq-layout {
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1024px) {
+      .faq-layout { grid-template-columns: 1fr 320px; }
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-num { font-family: monospace; color: var(--primary); font-weight: 700; }
+    .faq-answer { display: none; padding: 0 20px 18px 50px; margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .faq-item.open .faq-answer { display: block; }
+
+    .faq-aside {
+      background: var(--card);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      height: fit-content;
+    }
+
+    .shop-wrap { max-width: 1280px; margin: 0 auto; padding: 36px 16px 64px; }
+    .search-box { position: relative; margin-bottom: 24px; }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--primary); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+    .shop-layout { display: grid; gap: 24px; grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .shop-layout { grid-template-columns: 260px 1fr; } }
+
+    aside.filters {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .filters h3 { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+    .range-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .cat-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    @media (min-width: 1024px) { .cat-list { flex-direction: column; } }
+
+    .cat-btn {
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .cat-btn:hover { color: var(--text); }
+    .cat-btn.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+
+    .card-thumb {
+      aspect-ratio: 16 / 9;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      overflow: hidden;
+    }
+
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .badge { align-self: flex-start; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .card-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .card-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; flex: 1; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { font-size: 16px; font-weight: 800; }
+
+    .login-wrap { min-height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; padding: 36px 16px; }
+    .login-card { width: 100%; max-width: 430px; background: var(--card); border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 18px; padding: 32px; text-align: center; }
+    .login-perks { margin: 20px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .perk { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px; font-size: 12px; font-weight: 600; }
+
+    .login-form { display: flex; flex-direction: column; gap: 10px; text-align: left; margin-top: 14px; }
+    .login-form input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .login-form input:focus { border-color: var(--primary); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; justify-content: flex-end; z-index: 60; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { width: 100%; max-width: 380px; background: var(--card); border-left: 1px solid var(--border); height: 100%; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .drawer-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+
+    .float-cart {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 35;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 16px; text-align: center; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showView('inicio')">
+        <img src="favicon.png?v=hxck-store" alt="HXCK CODE MTA:SA" onerror="this.style.display='none'" />
+        <span>HXCK CODE MTA:SA</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button type="button" class="nav-btn active" data-view="inicio" onclick="showView('inicio')">Inicio</button>
+        <button type="button" class="nav-btn" data-view="productos" onclick="showView('productos')">Productos</button>
+        <button type="button" class="nav-btn" onclick="goSection('servicios')">Servicios</button>
+        <button type="button" class="nav-btn" onclick="goSection('contacto')">Contacto</button>
+        <button type="button" class="nav-btn" onclick="goSection('faq')">Preguntas Frecuentes</button>
+      </nav>
+
+      <div class="actions">
+        <a class="btn" href="https://ptb.discord.com/channels/1555346139757285477/1556092296418693120" target="_blank" rel="noopener noreferrer">Comprar</a>
+        <a class="btn" href="https://discord.gg/bSy5nHtG7F" target="_blank" rel="noopener noreferrer">Discord</a>
+        <button type="button" class="btn btn-primary" id="headerAuthBtn" onclick="showView('login')">Acceder</button>
+        <button type="button" class="btn" onclick="toggleCart(true)">Carrito (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA INICIO -->
+    <section id="view-inicio" class="view active">
+      <div class="hero">
+        <span class="pill-tag">★ SCRIPTS PARA MTA:SA</span>
+        <h1>HXCK CODE<span>MTA:SA</span></h1>
+        <p>Scripts y mapeos para MTA con foto, video de demostración y link de descarga directo. Mira cómo funcionan antes de elegir el tuyo.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary glow-red" style="padding:12px 26px;border-radius:12px;" onclick="showView('productos')">Ver Tienda</button>
+          <a class="btn" style="padding:12px 26px;border-radius:12px;" href="https://discord.gg/bSy5nHtG7F" target="_blank" rel="noopener noreferrer">Unirse al Discord</a>
+        </div>
+      </div>
+
+      <div id="servicios" class="section-box">
+        <h2 class="section-title">Servicios</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">💻</div>
+            <h3>Scripts MTA</h3>
+            <p>Scripts listos para usar, actualizados y con descarga directa para tu servidor.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▶</div>
+            <h3>Demostración</h3>
+            <p>Cada producto trae foto y video para que veas cómo funciona antes de decidir.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🛟</div>
+            <h3>Soporte</h3>
+            <p>Te ayudamos con la instalación y dudas directamente desde nuestro Discord.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="faq" class="section-box">
+        <div class="faq-layout">
+          <div>
+            <h2 class="section-title" style="text-align:left;">Preguntas Frecuentes</h2>
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                  <span class="faq-num">01</span>
+                  <span style="flex:1;">¿Cómo descargo un producto?</span>
+                  <span>▾</span>
+                </button>
+                <p class="faq-answer">Abre el producto o ve a la sección de Productos y toca el botón correspondiente para ir al link de descarga o compra.</p>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                  <span class="faq-num">02</span>
+                  <span style="flex:1;">¿Cuánto tarda la entrega?</span>
+                  <span>▾</span>
+                </button>
+                <p class="faq-answer">Los recursos gratuitos y enlaces directos son inmediatos; las entregas coordinadas por ticket en Discord se atienden en cuanto el staff responde.</p>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                  <span class="faq-num">03</span>
+                  <span style="flex:1;">¿Tienen soporte técnico?</span>
+                  <span>▾</span>
+                </button>
+                <p class="faq-answer">Sí, brindamos soporte de instalación y configuración básica en nuestro servidor de Discord.</p>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                  <span class="faq-num">04</span>
+                  <span style="flex:1;">¿Puedo ser baneado por usarlo?</span>
+                  <span>▾</span>
+                </button>
+                <p class="faq-answer">Son recursos pensados para administración y desarrollo de servidores MTA:SA; su uso depende de las normas de cada comunidad.</p>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+                  <span class="faq-num">05</span>
+                  <span style="flex:1;">¿Hay reembolsos?</span>
+                  <span>▾</span>
+                </button>
+                <p class="faq-answer">Consulta las condiciones vigentes en nuestro canal de Discord antes de realizar cualquier compra.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="faq-aside">
+            <div style="font-size:13px;font-weight:700;color:#fca5a5;">● Soporte activo</div>
+            <h3 style="margin:10px 0 6px;font-size:20px;">¿Otra duda?</h3>
+            <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">Pregunta en Discord y te respondemos rápido.</p>
+            <a class="btn btn-discord" style="width:100%;" href="https://discord.gg/bSy5nHtG7F" target="_blank" rel="noopener noreferrer">Pregunta en Discord</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA PRODUCTOS -->
+    <section id="view-productos" class="view">
+      <div class="shop-wrap">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="Buscar productos…" autocomplete="off" />
+        </div>
+
+        <div class="shop-layout">
+          <aside class="filters">
+            <div>
+              <h3>Precio máximo: <span id="maxPriceLabel">$10</span></h3>
+              <input id="priceRange" type="range" min="0" max="10" step="1" value="10" />
+              <div class="range-labels">
+                <span>$0</span>
+                <span>$10</span>
+              </div>
+            </div>
+
+            <div>
+              <h3>Categorías</h3>
+              <div class="cat-list" id="categoryList">
+                <button type="button" class="cat-btn active" data-category="Todas">Todas</button>
+                <button type="button" class="cat-btn" data-category="Mapeos">Mapeos</button>
+                <button type="button" class="cat-btn" data-category="Scripts">Scripts</button>
+                <button type="button" class="cat-btn" data-category="Gratis">Gratis</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn" id="resetBtn">Limpiar</button>
+          </aside>
+
+          <div>
+            <p id="resultCount" style="margin:0 0 16px;font-size:14px;color:var(--muted);">0 producto(s)</p>
+            <div class="grid" id="productsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA LOGIN -->
+    <section id="view-login" class="view">
+      <div class="login-wrap">
+        <div class="login-card glow-red">
+          <img src="favicon.png?v=hxck-store" alt="HXCK CODE MTA:SA" style="width:64px;height:64px;border-radius:14px;object-fit:cover;" onerror="this.style.display='none'" />
+          <h1 style="margin:16px 0 6px;font-size:28px;">Iniciar <span style="color:var(--primary);">Sesión</span></h1>
+          <p style="margin:0;font-size:14px;color:var(--muted);">Gestiona tus compras y descargas desde un solo lugar de forma segura.</p>
+
+          <div class="login-perks">
+            <div class="perk">🛡 Seguro</div>
+            <div class="perk">⚡ Rápido</div>
+            <div class="perk">✔ Oficial</div>
+          </div>
+
+          <a
+            id="discordLoginLink"
+            class="btn btn-discord"
+            style="width:100%;padding:12px;"
+            href="https://discord.com/oauth2/authorize?client_id=1573744217711452281&response_type=code&redirect_uri=https%3A%2F%2Fhxckhosting.xyz&scope=identify"
+          >
+            Acceder con Discord
+          </a>
+
+          <div id="discordSessionBox" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:13px;text-align:left;">
+            <div style="font-weight:700;color:#86efac;">Código OAuth2 de Discord recibido</div>
+            <div id="discordCodeText" style="margin-top:6px;word-break:break-all;color:var(--muted);font-family:monospace;"></div>
+            <button type="button" class="btn" style="margin-top:10px;width:100%;" onclick="clearDiscordSession()">Cerrar / Limpiar código</button>
+          </div>
+
+          <div style="margin:18px 0 10px;font-size:12px;color:var(--muted);">o con correo</div>
+
+          <form class="login-form" onsubmit="handleDemoLogin(event)">
+            <input type="email" required placeholder="Correo" />
+            <input type="password" required minlength="6" placeholder="Contraseña" />
+            <button type="submit" class="btn btn-primary glow-red" style="padding:12px;margin-top:4px;">Entrar</button>
+          </form>
+
+          <p id="loginMsg" style="margin:12px 0 0;font-size:13px;color:#fca5a5;"></p>
+
+          <button type="button" class="btn" style="margin-top:18px;width:100%;" onclick="showView('inicio')">← Volver a la web</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    © 2026-2027 HXCK CODE MTA:SA — Todos los derechos reservados.
+  </footer>
+
+  <button type="button" class="float-cart glow-red" aria-label="Abrir carrito" onclick="toggleCart(true)">🛒</button>
+
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target===this)toggleCart(false)">
+    <div class="drawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Tu carrito</strong>
+        <button type="button" class="btn" onclick="toggleCart(false)">Cerrar</button>
+      </div>
+      <div class="drawer-items" id="cartItems"></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+          <span>Total estimado:</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <a class="btn btn-primary" style="width:100%;" href="https://ptb.discord.com/channels/1555346139757285477/1556092296418693120" target="_blank" rel="noopener noreferrer">
+          Ir a Comprar en Discord
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTOS = [
+      {
+        id: 1,
+        nombre: "Mapeo Concesionario RP",
+        categoria: "Mapeos",
+        precio: 5,
+        descripcion: "Mapeo optimizado para servidores RP con zona de exhibición y parqueo.",
+        imagen: ""
+      },
+      {
+        id: 2,
+        nombre: "HUD + Velocímetro MTA",
+        categoria: "Scripts",
+        precio: 8,
+        descripcion: "Script en Lua con velocímetro, combustible y HUD limpio.",
+        imagen: ""
+      },
+      {
+        id: 3,
+        nombre: "Script Base Gratis",
+        categoria: "Gratis",
+        precio: 0,
+        descripcion: "Recurso gratuito listo para probar en tu servidor MTA:SA.",
+        imagen: ""
+      }
+    ];
+
+    const state = {
+      search: "",
+      maxPrice: 10,
+      category: "Todas",
+      cart: []
+    };
+
+    function showView(viewName) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goSection(sectionId) {
+      showView("inicio");
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest(".faq-item");
+      if (item) item.classList.toggle("open");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function renderProducts() {
+      const term = state.search.trim().toLowerCase();
+      const filtered = PRODUCTOS.filter((item) => {
+        const matchesSearch =
+          !term ||
+          item.nombre.toLowerCase().includes(term) ||
+          item.descripcion.toLowerCase().includes(term) ||
+          item.categoria.toLowerCase().includes(term);
+        const matchesCategory = state.category === "Todas" || item.categoria === state.category;
+        const matchesPrice = item.precio <= state.maxPrice;
+        return matchesSearch && matchesCategory && matchesPrice;
+      });
+
+      document.getElementById("resultCount").textContent = `${filtered.length} producto(s)`;
+      const grid = document.getElementById("productsGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:14px;">No se encontraron productos con esos filtros.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div class="card-thumb">
+              ${item.imagen ? `<img src="${item.imagen}" alt="${item.nombre}" />` : `<span>${item.categoria} MTA:SA</span>`}
+            </div>
+            <div class="card-body">
+              <span class="badge">${item.categoria}</span>
+              <h2 class="card-title">${item.nombre}</h2>
+              <p class="card-desc">${item.descripcion}</p>
+              <div class="card-footer">
+                <span class="price">${item.precio === 0 ? "Gratis" : `$${item.precio}`}</span>
+                <button type="button" class="btn btn-primary" onclick="addToCart(${item.id})">Agregar</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = state.cart.length;
+      const itemsEl = document.getElementById("cartItems");
+
+      if (!state.cart.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">Tu carrito está vacío.</p>`;
+        document.getElementById("cartTotal").textContent = "$0";
+        return;
+      }
+
+      itemsEl.innerHTML = state.cart
+        .map(
+          (item, idx) => `
+          <div class="cart-item">
+            <div>
+              <div><strong>${item.nombre}</strong></div>
+              <div style="color:var(--muted);">${item.precio === 0 ? "Gratis" : `$${item.precio}`}</div>
+            </div>
+            <button type="button" class="btn" onclick="removeFromCart(${idx})">Quitar</button>
+          </div>
+        `
+        )
+        .join("");
+
+      const total = state.cart.reduce((acc, item) => acc + item.precio, 0);
+      document.getElementById("cartTotal").textContent = `$${total}`;
+    }
+
+    window.addToCart = function (id) {
+      const prod = PRODUCTOS.find((p) => p.id === id);
+      if (prod) {
+        state.cart.push(prod);
+        renderCart();
+      }
+    };
+
+    window.removeFromCart = function (index) {
+      state.cart.splice(index, 1);
+      renderCart();
+    };
+
+    function handleDemoLogin(e) {
+      e.preventDefault();
+      document.getElementById("loginMsg").textContent =
+        "El acceso por correo requiere backend conectado; usa el botón Acceder con Discord arriba.";
+    }
+
+    function checkDiscordCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const savedCode = sessionStorage.getItem("discord_oauth_code");
+      const activeCode = code || savedCode;
+
+      if (code) {
+        sessionStorage.setItem("discord_oauth_code", code);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+
+      const box = document.getElementById("discordSessionBox");
+      const codeText = document.getElementById("discordCodeText");
+      const headerBtn = document.getElementById("headerAuthBtn");
+
+      if (activeCode) {
+        box.style.display = "block";
+        codeText.textContent = `code: ${activeCode}`;
+        headerBtn.textContent = "Discord ✓";
+        showView("login");
+      } else {
+        box.style.display = "none";
+        headerBtn.textContent = "Acceder";
+      }
+    }
+
+    window.clearDiscordSession = function () {
+      sessionStorage.removeItem("discord_oauth_code");
+      checkDiscordCallback();
+    };
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("priceRange").addEventListener("input", (e) => {
+      state.maxPrice = Number(e.target.value);
+      document.getElementById("maxPriceLabel").textContent = `$${state.maxPrice}`;
+      renderProducts();
+    });
+
+    document.getElementById("categoryList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.search = "";
+      state.maxPrice = 10;
+      state.category = "Todas";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("priceRange").value = "10";
+      document.getElementById("maxPriceLabel").textContent = "$10";
+      document.querySelectorAll(".cat-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.category === "Todas");
+      });
+      renderProducts();
+    });
+
+    renderProducts();
+    renderCart();
+    checkDiscordCallback();
+  </script>
+</body>
+</html>
