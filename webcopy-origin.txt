@@ -1,0 +1,72 @@
+Uri: https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\css2
+Content Type: text/css
+
+Uri: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lw_3E.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\barlowcondensed\v13\HTxwL3I-JCGChYJ8VI-L6OO_au7B4-Lw_3E.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B45L0_3E.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\barlowcondensed\v13\HTxwL3I-JCGChYJ8VI-L6OO_au7B45L0_3E.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3E.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\barlowcondensed\v13\HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3E.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1_3E.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\barlowcondensed\v13\HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1_3E.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\barlowcondensed\v13\HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\inter\v21\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\inter\v21\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\inter\v21\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\inter\v21\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\s\inter\v21\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+Content Type: font/ttf
+
+Uri: https://lafokingang.hxckhosting.xyz/
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\index.htm
+Content Type: text/html
+
+Uri: https://lafokingang.hxckhosting.xyz/avatar.gif
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\avatar.gif
+Content Type: image/gif
+
+Uri: https://lafokingang.hxckhosting.xyz/ghost-lua.gif
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\ghost-lua.gif
+Content Type: image/gif
+
+Uri: https://lafokingang.hxckhosting.xyz/morocho.png
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\morocho.png
+Content Type: image/png
+
+Uri: https://lafokingang.hxckhosting.xyz/neblina.m4a
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\neblina.m4a
+Content Type: audio/mp4
+
+Uri: https://lafokingang.hxckhosting.xyz/script.js
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\script.js
+Content Type: application/javascript
+
+Uri: https://lafokingang.hxckhosting.xyz/style.css
+File Name: C:\Downloaded Web Sites\lafokingang.hxckhosting.xyz\style.css
+Content Type: text/css
+
