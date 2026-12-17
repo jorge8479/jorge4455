@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>RED DECOMPILER X</title>
+<meta name="claude:search" content="Analizador de scripts y recursos de MTA:SA. Carga archivos .lua o .zip para revisar sintaxis, funciones, eventos y meta.xml, formatear, editar y comparar código Lua. Interfaz oscura con neón rojo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#080808;--r:#ff0000;--r2:#b30000;--t:#f1e9e9;--m:#a58c8c;--g:rgba(24,10,10,.72)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:500 14px "Chakra Petch",system-ui,sans-serif}
+canvas{position:fixed;inset:0;z-index:0;opacity:.55;pointer-events:none}
+main{position:relative;z-index:1;max-width:1300px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--r2);padding:6px 0 12px}
+h1{margin:0;font-size:clamp(24px,5vw,40px);letter-spacing:2px;text-shadow:0 0 12px var(--r),0 0 34px var(--r2)}
+.on{color:var(--r);border:1px solid var(--r);padding:4px 10px;box-shadow:0 0 12px var(--r2)}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:12px;margin-top:12px}@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--g);backdrop-filter:blur(8px);border:1px solid #4a0c0c;border-radius:4px;padding:11px;margin-bottom:12px;position:relative;overflow:hidden}
+h2{margin:0 0 8px;font-size:15px}
+button,.btn{font:700 12px "Chakra Petch",sans-serif;background:#1b0606;color:var(--t);border:1px solid var(--r2);padding:8px 11px;cursor:pointer;transition:.2s;border-radius:2px}
+button:hover,.btn:hover,.act{background:var(--r2);box-shadow:0 0 14px var(--r)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+input[type=text]{background:#000;border:1px solid #4a0c0c;color:var(--t);padding:7px;min-width:0;width:140px}
+#drop{border:1px dashed var(--r);padding:10px;text-align:center}#drop.over{box-shadow:inset 0 0 28px var(--r2)}
+.f{display:block;width:100%;text-align:left;margin-top:4px;overflow-wrap:anywhere;font-weight:500}
+small{color:var(--m)}
+.ed{display:flex;height:420px;background:#050303;border:1px solid #4a0c0c;font:13px/20px "JetBrains Mono",monospace}
+#nums{margin:0;padding:8px 6px;color:#7d4a4a;text-align:right;overflow:hidden;min-width:44px;font:inherit}
+.code{position:relative;flex:1;min-width:0}
+.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:8px;border:0;font:inherit;white-space:pre;overflow:auto;tab-size:4}
+.code textarea{background:transparent;color:transparent;caret-color:#fff;resize:none}.code textarea.plain{color:var(--t)}
+.k{color:#ff3b3b;font-weight:700}.s{color:#ffb08a}.c{color:#806666}.n{color:#ffd166}.fn{color:#fff;text-shadow:0 0 7px var(--r)}.v{color:#e4cccc}
+.scan::after{content:"";position:absolute;left:0;right:0;height:40px;background:linear-gradient(transparent,rgba(255,0,0,.45),transparent);animation:sc 1s linear infinite;pointer-events:none}
+@keyframes sc{from{top:-40px}to{top:100%}}
+#bar{height:5px;background:#260909;margin:8px 0}#bar i{display:block;height:100%;width:0;background:var(--r);box-shadow:0 0 10px var(--r);transition:width .3s}
+.out{max-height:330px;overflow:auto;font:12px/18px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.out table{border-collapse:collapse;width:100%}.out td,.out th{border-bottom:1px solid #381010;padding:3px 6px;text-align:left;vertical-align:top}
+.out h3{font:700 13px "Chakra Petch";margin:12px 0 4px;color:#ff5a5a}
+.err{color:#ff6b6b}.warn{color:#ffd166}
+.add{background:#0d2a14}.del{background:#3a0b0b}.out pre{margin:0;white-space:pre-wrap}
+#ask{display:none;border-color:var(--r);box-shadow:0 0 18px var(--r2)}
+
+/* Verificación humana */
+#gate{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,8,8,.92);backdrop-filter:blur(10px);transition:opacity .35s ease}
+#gate.hide{opacity:0;pointer-events:none}
+.gate-box{width:100%;max-width:410px;background:var(--g);border:1px solid var(--r2);border-radius:4px;padding:22px;box-shadow:0 0 28px rgba(255,0,0,.22)}
+.gate-title{margin:0 0 6px;font-size:22px;letter-spacing:1.5px;text-shadow:0 0 10px var(--r2)}
+.gate-sub{margin:0 0 16px;color:var(--m);font-size:13px}
+.cap-btn{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#120404;border:1px solid #5c1111;border-radius:3px;color:var(--t);font:700 14px "Chakra Petch",sans-serif;cursor:pointer;transition:.2s}
+.cap-btn:hover:not(:disabled){border-color:var(--r);background:#1f0606;box-shadow:0 0 16px rgba(255,0,0,.35)}
+.cap-btn:disabled{cursor:default;opacity:.95}
+.cap-box{width:24px;height:24px;border:2px solid var(--r);border-radius:3px;display:grid;place-items:center;flex-shrink:0;background:#080808}
+.cap-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:var(--r);border-radius:50%;animation:sp .7s linear infinite;display:none}
+.cap-chk{display:none;color:#ff4d4d;font-size:16px;line-height:1}
+.cap-btn.loading .cap-spin{display:block}
+.cap-btn.done .cap-box{border-color:#22c55e;background:#071d0e}
+.cap-btn.done .cap-chk{display:block;color:#4ade80}
+.gate-bar{height:4px;background:#260909;margin-top:14px;border-radius:2px;overflow:hidden}
+.gate-bar i{display:block;height:100%;width:0;background:var(--r);box-shadow:0 0 10px var(--r);transition:width .55s ease}
+.gate-st{margin-top:10px;font:12px "JetBrains Mono",monospace;color:var(--m);min-height:18px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="gate-box">
+    <h2 class="gate-title" id="gTitle">RED DECOMPILER X</h2>
+    <p class="gate-sub">Verificación de seguridad antes de acceder al panel.</p>
+    <button type="button" class="cap-btn" id="capBtn" aria-live="polite">
+      <span class="cap-box">
+        <span class="cap-spin" aria-hidden="true"></span>
+        <span class="cap-chk" aria-hidden="true">✓</span>
+      </span>
+      <span id="capTxt">No soy un robot — Haz clic para entrar</span>
+    </button>
+    <div class="gate-bar"><i id="gateProg"></i></div>
+    <div class="gate-st" id="gateSt">Esperando confirmación del usuario…</div>
+  </div>
+</div>
+
+<canvas id="fx"></canvas>
+<main id="app" aria-hidden="true">
+<header><h1>RED DECOMPILER X</h1><span class="on">Sistema: ONLINE</span></header>
+<div class="grid">
+<aside>
+<section><h2>Cargar archivos</h2>
+<div id="drop">Arrastra aquí .lua, .zip o .xml
+<div class="row" style="justify-content:center;margin:8px 0 0"><label class="btn" tabindex="0">Archivos<input id="inF" type="file" multiple accept=".lua,.luac,.zip,.xml" hidden></label><label class="btn" tabindex="0">Carpeta<input id="inD" type="file" webkitdirectory multiple hidden></label></div></div></section>
+<section><h2>Archivos cargados</h2><div id="files" class="out"><small>Aún no hay archivos.</small></div></section>
+<section><h2>Estadísticas</h2><div id="stats"></div></section>
+<section id="histBox" hidden><h2>Historial de análisis</h2><div id="hist" class="out"></div><button data-a="clearHist">Borrar historial</button></section>
+</aside>
+<div>
+<section id="ask"><div id="askMsg"></div><div class="row"><button id="yes">Continuar</button><button id="no">Cancelar</button></div></section>
+<section id="edBox">
+<div class="row"><button data-a="analyze">ANALIZAR ARCHIVO</button><button data-a="format">FORMATEAR LUA</button><button data-a="inspect">INSPECCIONAR RECURSO</button><button data-a="compare">COMPARAR CÓDIGO</button><button data-a="copy">COPIAR CÓDIGO</button><button data-a="download">DESCARGAR RESULTADO</button><button data-a="history">VER HISTORIAL</button><button data-a="clear">LIMPIAR PROYECTO</button></div>
+<div class="row"><input type="text" id="q" placeholder="Buscar" aria-label="Buscar"><input type="text" id="rp" placeholder="Reemplazar" aria-label="Reemplazar"><button data-a="find">Siguiente</button><button data-a="rep">Reemplazar</button><button data-a="repAll">Todo</button></div>
+<div id="name"><small>Carga o pega código Lua para empezar.</small></div>
+<div class="ed"><pre id="nums">1</pre><div class="code"><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" wrap="off" aria-label="Editor Lua"></textarea></div></div>
+<div id="bar"><i></i></div>
+</section>
+<section><h2 id="rt">Errores, advertencias y resultados</h2><div id="res" class="out"><small>Pulsa ANALIZAR ARCHIVO.</small></div></section>
+<section><h2>Consola de actividad</h2><div id="log" class="out" style="max-height:130px" aria-live="polite"></div></section>
+</div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/luaparse@0.3.1/luaparse.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* ===== VERIFICACIÓN HUMANA ===== */
+(()=>{
+const gate=document.getElementById('gate'),btn=document.getElementById('capBtn'),
+txt=document.getElementById('capTxt'),st=document.getElementById('gateSt'),
+prog=document.getElementById('gateProg'),app=document.getElementById('app');
+let busy=false;
+
+btn.addEventListener('click',()=>{
+  if(busy)return;
+  busy=true;
+  btn.disabled=true;
+  btn.classList.add('loading');
+  txt.textContent='Verificando…';
+  st.textContent='Comprobando interacción humana…';
+  requestAnimationFrame(()=>prog.style.width='55%');
+
+  setTimeout(()=>{
+    btn.classList.remove('loading');
+    btn.classList.add('done');
+    txt.textContent='Verificación completada';
+    st.textContent='Cargando RED DECOMPILER X…';
+    prog.style.width='100%';
+
+    setTimeout(()=>{
+      gate.classList.add('hide');
+      app.removeAttribute('aria-hidden');
+      setTimeout(()=>gate.remove(),380);
+    },350);
+  },550);
+});
+})();
+</script>
+<script>
+/* ===== MOTOR DE ANÁLISIS ===== */
+const Engine=(()=>{
+const KW=new Set("and break do else elseif end false for function goto if in local nil not or repeat return then true until while".split(" "));
+const RX=/(--\[(=*)\[[\s\S]*?(?:\]\2\]|$)|--[^\n]*)|(\[(=*)\[[\s\S]*?(?:\]\4\]|$)|"(?:\\[\s\S]|[^"\\\n])*"?|'(?:\\[\s\S]|[^'\\\n])*'?)|(0[xX][\da-fA-F]+|\d+\.?\d*(?:[eE][+-]?\d+)?)|([A-Za-z_]\w*)|(\s+)|([\s\S])/g;
+const lex=s=>[...s.matchAll(RX)].map(m=>({v:m[0],i:m.index,t:m[1]?'c':m[3]?'s':m[5]?'n':m[6]?(KW.has(m[6])?'k':'id'):m[7]?'w':'p'}));
+const parse=(s,o={})=>luaparse.parse(s.replace(/^#[^\n]*/,''),{luaVersion:'5.1',locations:true,ranges:true,...o});
+function walk(n,f){if(!n||typeof n!=='object')return;if(Array.isArray(n))return n.forEach(x=>walk(x,f));if(n.type)f(n);for(const k in n)if(k!=='loc'&&k!=='range')walk(n[k],f)}
+const nm=n=>!n?'(anónima)':n.type==='Identifier'?n.name:n.type==='MemberExpression'?nm(n.base)+n.indexer+n.identifier.name:'?';
+const str=n=>n&&n.type==='StringLiteral'?(n.value??n.raw.replace(/^(\[=*\[|["'])|(\]=*\]|["'])$/g,'')):null;
+function analyze(src){
+ const r={error:null,functions:[],locals:new Set,globals:new Set,events:[],exports:[],deps:[],calls:[],warnings:[],obf:[]};
+ let ast;try{ast=parse(src)}catch(e){r.error=e.message}
+ const scoped=new Set;
+ if(ast){walk(ast,n=>{if(n.type==='LocalStatement')n.variables.forEach(v=>r.locals.add(v.name));if(n.type==='FunctionDeclaration')n.parameters.forEach(p=>p.name&&scoped.add(p.name));if(n.type==='ForNumericStatement')scoped.add(n.variable.name);if(n.type==='ForGenericStatement')n.variables.forEach(v=>scoped.add(v.name))});
+ walk(ast,n=>{const line=n.loc&&n.loc.start.line;
+  if(n.type==='FunctionDeclaration')r.functions.push({name:nm(n.identifier),line,local:n.isLocal});
+  if(n.type==='AssignmentStatement')n.variables.forEach(v=>{if(v.type==='Identifier'&&!r.locals.has(v.name)&&!scoped.has(v.name))r.globals.add(v.name)});
+  if(/CallExpression$/.test(n.type)){
+   const name=nm(n.base),a=n.arguments||(n.argument?[n.argument]:[]);r.calls.push({name,line});
+   const ev={addEvent:0,addEventHandler:0,triggerEvent:0,triggerServerEvent:0,triggerClientEvent:0,addCommandHandler:0};
+   if(name in ev){const e=name==='triggerClientEvent'&&str(a[0])===null?a[1]:a[0];r.events.push({kind:name,name:str(e)??'(dinámico)',line})}
+   if(/^(require|dofile|loadfile)$/.test(name))r.deps.push({name:str(a[0])??name,line});
+   if(name==='getResourceFromName'&&str(a[0]))r.deps.push({name:str(a[0]),line});
+   const w={loadstring:'ejecuta código generado en tiempo real',load:'carga código dinámico',fetchRemote:'conecta con un servidor externo',callRemote:'llama a un servidor externo',aclGroupAddObject:'modifica permisos ACL',addAccount:'crea cuentas',shutdown:'puede apagar el servidor',fileDelete:'borra archivos',setServerPassword:'cambia la contraseña del servidor'};
+   if(w.hasOwnProperty(name))r.warnings.push({line,msg:name+': '+w[name]})}
+  if(n.type==='MemberExpression'||n.type==='IndexExpression'){const b=n.base;if(b.type==='Identifier'&&b.name==='exports'){const res=n.identifier?n.identifier.name:str(n.index);if(res)r.deps.push({name:res,line})}
+   else if(b.base&&b.base.name==='exports')r.exports.push({name:nm(b)+':'+(n.identifier?n.identifier.name:'?'),line})}
+ })}
+ const esc=(src.match(/\\\d{2,3}/g)||[]).length;
+ if(esc>30)r.obf.push(esc+' secuencias de escape numéricas');
+ if(src.split('\n').some(l=>l.length>600))r.obf.push('líneas de más de 600 caracteres');
+ if((src.match(/\b(_0x\w+|[Il1]{6,}|[O0]{6,})\b/g)||[]).length>5)r.obf.push('nombres ilegibles generados');
+ if(/loadstring\s*\(/.test(src)&&/string\.(char|byte|reverse)/.test(src))r.obf.push('loadstring combinado con decodificación de cadenas');
+ return r}
+function format(src){
+ let s=src.replace(/\r\n?/g,'\n'),note='Indentación aplicada.';
+ try{const ast=parse(s),cut=new Set;walk(ast,n=>{if(Array.isArray(n.body))n.body.forEach(x=>cut.add(x.range[0]))});
+  for(const t of lex(s))if(/^(end|else|elseif|until)$/.test(t.v))cut.add(t.i);
+  let o='',p=0;[...cut].sort((a,b)=>a-b).forEach(i=>{o+=s.slice(p,i);if(!/(^|\n)[ \t]*$/.test(o))o=o.replace(/[ \t]+$/,'')+'\n';p=i});o+=s.slice(p);
+  if(!s.startsWith('#')){parse(o);s=o}}catch(e){note='Hay errores de sintaxis: solo se ajustó la indentación.'}
+ const lines=[''],starts=[[]],inside=[false];
+ for(const t of lex(s)){const parts=t.v.split('\n');parts.forEach((p,k)=>{if(k){lines.push('');starts.push([]);inside.push(t.t!=='w')}lines[lines.length-1]+=p});if(t.t==='k'||t.t==='p')starts[starts.length-1].push(t.v)}
+ let d=0,out=[];
+ lines.forEach((l,i)=>{const tk=starts[i];if(inside[i]){out.push(l)}else{let lead=0;const x=l.trim();if(/^(end\b|else\b|elseif\b|until\b|[})\]])/.test(x))lead=1;out.push(x?'    '.repeat(Math.max(0,d-lead))+l.replace(/^\s+/,''):'')}
+  let delta=0;for(const v of tk){if(/^(function|then|do|repeat|else|\{|\()$/.test(v))delta++;if(/^(end|until|elseif|else|\}|\))$/.test(v))delta--}
+  d=Math.max(0,d+Math.sign(delta))});
+ return{code:out.join('\n').replace(/\n{3,}/g,'\n\n'),note}}
+return{lex,analyze,format}})();
+
+/* ===== GESTIÓN DE ARCHIVOS ===== */
+const Files=(()=>{
+const MAX=25e6;
+function make(path,u8){const ext=(path.split('.').pop()||'').toLowerCase();let kind='text',text='';
+ if(u8[0]===0x1c)kind='mta';else if(u8[0]===0x1b&&u8[1]===0x4c&&u8[2]===0x75&&u8[3]===0x61)kind='bytecode';
+ else if(/^(lua|xml|txt|map|json|fx|css|js|html|luac)$/.test(ext))text=new TextDecoder().decode(u8);else kind='asset';
+ return{path,size:u8.length,ext,kind,text,original:text,u8:kind==='bytecode'?u8:null}}
+async function read(list,log){const out=[];let total=0;
+ for(const f of list){const p=f.webkitRelativePath||f.name;
+  try{if(f.size>MAX)throw Error('supera 25 MB');
+   if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(f),es=Object.values(z.files).filter(e=>!e.dir);if(es.length>1500)throw Error('más de 1500 entradas');
+    for(const e of es){const size=e._data&&e._data.uncompressedSize||0;if(size>MAX||(total+=size)>80e6){log('Omitido por tamaño: '+e.name,'warn');continue}out.push(make(f.name.replace(/\.zip$/i,'')+'/'+e.name,await e.async('uint8array')))}}
+   else out.push(make(p,new Uint8Array(await f.arrayBuffer())))}
+  catch(e){log('No se pudo leer '+p+': '+e.message+'. Comprueba que no esté dañado ni cifrado.','err')}}
+ return out}
+return{read}})();
+</script>
+<script>
+/* ===== INTERFAZ ===== */
+(()=>{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ta=$('ta');let files=[],cur=null,hist=[],analyzed=0,errors=0,dl=null;
+try{hist=JSON.parse(localStorage.getItem('rdx-h'))||[]}catch(e){}
+if(window.claude&&claude.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+const log=(m,c='')=>{$('log').insertAdjacentHTML('beforeend',`<div class="${c}">[${new Date().toLocaleTimeString()}] ${E(m)}</div>`);$('log').scrollTop=1e9};
+const show=(t,h)=>{$('rt').textContent=t;$('res').innerHTML=h};
+const table=(t,rows,cols)=>`<h3>${t} (${rows.length})</h3>`+(rows.length?`<table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.slice(0,300).map(r=>`<tr>${r.map(v=>`<td>${E(v)}</td>`).join('')}</tr>`).join('')}</table>`:'<small>Nada detectado.</small>');
+function paint(){const s=ta.value,big=s.length>150000;ta.classList.toggle('plain',big);
+ const n=s.split('\n').length;$('nums').textContent=Array.from({length:n},(_,i)=>i+1).join('\n')+'\n';
+ if(big){$('hl').textContent='';return}const tk=Engine.lex(s);
+ $('hl').innerHTML=tk.map((t,i)=>{let c=t.t;if(c==='id'){let j=i+1;while(tk[j]&&tk[j].t==='w')j++;c=tk[j]&&tk[j].v==='('?'fn':'v'}return c==='w'||c==='p'?E(t.v):`<span class="${c}">${E(t.v)}</span>`}).join('')+'\n ';sync()}
+function sync(){$('hl').scrollTop=$('nums').scrollTop=ta.scrollTop;$('hl').scrollLeft=ta.scrollLeft}
+ta.onscroll=sync;ta.oninput=()=>{if(cur&&cur.kind==='text')cur.text=ta.value;paint()};
+function stats(){$('stats').innerHTML=`Cargados: <b>${files.length}</b><br>Lua: <b>${files.filter(f=>f.ext==='lua').length}</b><br>Análisis realizados: <b>${analyzed}</b><br>Con errores de sintaxis: <b>${errors}</b>`}
+function list(){$('files').innerHTML=files.length?files.map((f,i)=>`<button class="f ${f===cur?'act':''}" data-i="${i}">${E(f.path)}<br><small>.${E(f.ext)} | ${(f.size/1024).toFixed(1)} KB${f.kind==='mta'||f.kind==='bytecode'?' | compilado':''}</small></button>`).join(''):'<small>Aún no hay archivos.</small>';stats()}
+function open(f){cur=f;const ro=f.kind!=='text';ta.readOnly=ro;ta.value=ro?'-- Archivo '+(f.kind==='asset'?'binario: sin vista de código':'compilado: pulsa ANALIZAR ARCHIVO'):f.text;$('name').textContent=f.path;paint();list()}
+async function add(fl){if(!fl.length)return;scan(true,30);log('Leyendo '+fl.length+' elemento(s)…');const n=await Files.read([...fl],log);
+ n.forEach(x=>{const i=files.findIndex(f=>f.path===x.path);i<0?files.push(x):files[i]=x});
+ const first=n.find(f=>f.ext==='lua')||n[0];if(first)open(first);else list();log(n.length+' archivo(s) cargados.');scan(false,100)}
+function scan(on,p){$('edBox').classList.toggle('scan',on);$('bar').firstChild.style.width=p+'%'}
+const ask=msg=>new Promise(res=>{$('askMsg').textContent=msg;$('ask').style.display='block';$('ask').scrollIntoView({block:'nearest'});const end=v=>{$('ask').style.display='none';res(v)};$('yes').onclick=()=>end(true);$('no').onclick=()=>end(false)});
+const need=()=>{if(cur&&cur.kind!=='text'){log('Esta acción requiere código fuente en texto.','err');return false}if(!ta.value.trim()){log('No hay código. Carga un .lua o pega código en el editor.','err');return false}return true};
+function binary(f){
+ if(f.kind==='mta')return show('Archivo protegido de MTA','<p class="warn">Compilado con el formato de MTA (cabecera 0x1C).</p><p>Se puede saber: nombre, tamaño y que está compilado. No se puede recuperar el código fuente, y esta herramienta no intenta romper la protección. Pide el .lua original a su autor.</p>');
+ if(f.kind!=='bytecode')return show('Archivo binario','<p>No es un script Lua.</p>');
+ const v=f.u8[4],strs=(new TextDecoder('latin1').decode(f.u8.slice(12)).match(/[\x20-\x7e]{4,}/g)||[]).slice(0,300);
+ show('Bytecode Lua',`<p class="warn">Bytecode Lua ${v>>4}.${v&15}. El código fuente original no es recuperable: se pierden comentarios, formato y parte de los nombres.</p>`+table('Cadenas legibles',strs.map(s=>[s]),['Texto']))}
+const A={
+async analyze(){if(cur&&cur.kind!=='text'){binary(cur);analyzed++;stats();return}if(!need())return;const src=ta.value;
+ if(/loadstring|fetchRemote|callRemote|aclGroupAddObject|shutdown/.test(src)&&!await ask('Archivo sospechoso: contiene llamadas sensibles (carga dinámica, red o permisos). Se analizará como texto, sin ejecutarlo. ¿Continuar?'))return;
+ scan(true,25);await new Promise(r=>setTimeout(r,500));
+ const r=Engine.analyze(src);analyzed++;if(r.error)errors++;scan(false,100);
+ show('Análisis',(r.error?`<p class="err">Error de sintaxis [línea:columna] ${E(r.error)}. Corrígelo para obtener el análisis completo.</p>`:'<p>Sintaxis Lua 5.1 válida.</p>')+(r.obf.length?`<p class="warn">Posible ofuscación: ${E(r.obf.join('; '))}.</p>`:'<p>Sin indicios claros de ofuscación.</p>')
+ +table('Advertencias',r.warnings.map(w=>[w.line,w.msg]),['Línea','Detalle'])+table('Funciones',r.functions.map(f=>[f.line,f.name,f.local?'local':'global']),['Línea','Nombre','Ámbito'])+table('Eventos y comandos',r.events.map(e=>[e.line,e.kind,e.name]),['Línea','Tipo','Nombre'])+table('Variables globales',[...r.globals].map(x=>[x]),['Nombre'])+table('Variables locales',[...r.locals].map(x=>[x]),['Nombre']));
+ hist.unshift({n:cur?cur.path:'código pegado',d:new Date().toLocaleString(),f:r.functions.length,e:r.error?'con error':'válido'});hist=hist.slice(0,30);save();stats();log('Análisis terminado.')},
+format(){if(!need())return;const r=Engine.format(ta.value);ta.value=r.code;ta.oninput();log(r.note)},
+inspect(){const lua=files.filter(f=>f.ext==='lua'),metas=files.filter(f=>/(^|\/)meta\.xml$/i.test(f.path));
+ if(!metas.length&&!lua.length)return log('Carga un recurso (.zip o carpeta) antes de inspeccionar.','err');
+ scan(true,40);let h=metas.length?'':'<p class="warn">No se encontró meta.xml.</p>';
+ const data=lua.map(f=>({f,r:Engine.analyze(f.text)})),side={};
+ for(const m of metas){const base=m.path.slice(0,-8),doc=new DOMParser().parseFromString(m.text,'application/xml');
+  h+=`<h3>${E(m.path)}</h3>`;if(doc.querySelector('parsererror')){h+='<p class="err">meta.xml mal formado.</p>';continue}
+  const q=t=>[...doc.querySelectorAll(t)],g=(e,a)=>e.getAttribute(a)||'',exists=s=>files.some(f=>f.path===base+s);
+  q('info').forEach(i=>h+=`<p>${E([...i.attributes].map(a=>a.name+': '+a.value).join(' | '))}</p>`);
+  h+=table('Scripts',q('script').map(s=>{const p=g(s,'src'),t=g(s,'type')||'server';side[base+p]=t;return[p,t,exists(p)?'presente':'FALTA']}),['Ruta','Lado','Estado']);
+  h+=table('Archivos declarados',q('file, map, config, html').map(s=>[g(s,'src'),exists(g(s,'src'))?'presente':'FALTA']),['Ruta','Estado']);
+  h+=table('Exports',q('export').map(x=>{const n=g(x,'function');return[n,g(x,'type')||'server',data.some(d=>d.f.path.startsWith(base)&&d.r.functions.some(f=>f.name===n))?'definida':'no encontrada']}),['Función','Lado','Estado']);
+  h+=table('Dependencias (include)',q('include').map(x=>[g(x,'resource')]),['Recurso'])}
+ h+=table('Scripts del recurso',data.map(d=>[d.f.path,side[d.f.path]||'no declarado',d.r.error?'error: '+d.r.error:'correcto']),['Archivo','Lado','Sintaxis']);
+ h+=table('Eventos',data.flatMap(d=>d.r.events.map(e=>[e.name,e.kind,side[d.f.path]||'?',d.f.path+':'+e.line])),['Evento','Tipo','Lado','Ubicación']);
+ h+=table('Dependencias y exports usados',data.flatMap(d=>[...d.r.deps,...d.r.exports].map(x=>[x.name,d.f.path+':'+x.line])),['Referencia','Ubicación']);
+ const defs={};data.forEach(d=>d.r.functions.forEach(f=>{if(!f.local)(defs[f.name]=defs[f.name]||new Set).add(d.f.path)}));
+ const refs=new Map;data.forEach(d=>d.r.calls.forEach(c=>(Object.hasOwn(defs,c.name)?[...defs[c.name]]:[]).forEach(p=>{if(p!==d.f.path)refs.set(d.f.path+c.name+p,[d.f.path,c.name,p])})));
+ h+=table('Referencias entre archivos',[...refs.values()],['Desde','Función','Definida en']);
+ show('Inspección del recurso',h);scan(false,100);log('Recurso inspeccionado.')},
+compare(){if(!need())return;const a=(cur?cur.original:'').split('\n'),b=ta.value.split('\n');
+ if(!cur)return log('Para comparar, carga primero un archivo.','err');
+ if(a.length*b.length>6e6)return log('Archivos demasiado grandes para comparar línea a línea.','err');
+ const L=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,h='',n=0;while(i<a.length||j<b.length){if(a[i]===b[j]&&i<a.length&&j<b.length){h+=`<pre>  ${E(a[i])}</pre>`;i++;j++}else if(j<b.length&&(i>=a.length||L[i][j+1]>=L[i+1][j])){h+=`<pre class="add">+ ${E(b[j++])}</pre>`;n++}else{h+=`<pre class="del">- ${E(a[i++])}</pre>`;n++}}
+ show('Original frente a resultado',`<p>${n?n+' líneas distintas (- original, + resultado)':'Los dos son idénticos.'}</p>`+h)},
+async copy(){if(!need())return;try{await navigator.clipboard.writeText(ta.value);log('Código copiado.')}catch(e){ta.select();log('El navegador bloqueó el portapapeles. El texto quedó seleccionado: pulsa Ctrl+C.','warn')}},
+async download(){if(!need())return;const name=(cur?cur.path.split('/').pop():'resultado').replace(/\.\w+$/,'')+(cur&&cur.ext==='xml'?'.xml':'.lua');
+ try{if(dl){const z=new JSZip;z.file(name,ta.value);await dl.save({filename:name+'.zip',data:await z.generateAsync({type:'blob'})});log('Guardado '+name+'.zip (contiene '+name+').')}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ta.value]));a.download=name;a.click();log('Descarga solicitada: '+name)}}
+ catch(e){log(e.code==='declined'?'Descarga cancelada.':'No se pudo descargar ('+(e.code||e.message)+'). Usa COPIAR CÓDIGO.','err')}},
+history(){$('histBox').hidden=false;$('hist').innerHTML=hist.length?hist.map(x=>`<div>${E(x.n)}<br><small>${E(x.d)} | ${+x.f} funciones | ${E(x.e)}</small></div>`).join(''):'<small>Todavía no hay análisis.</small>';$('histBox').scrollIntoView({block:'nearest'})},
+clearHist(){hist=[];save();A.history()},
+async clear(){if(!await ask('Se quitarán los archivos cargados y los cambios sin descargar. ¿Limpiar el proyecto?'))return;files=[];cur=null;ta.value='';ta.readOnly=false;$('name').textContent='Carga o pega código Lua para empezar.';show('Errores, advertencias y resultados','');paint();list();scan(false,0);log('Proyecto limpio.')},
+find(){const q=$('q').value;if(!q)return log('Escribe qué buscar.','warn');let i=ta.value.indexOf(q,ta.selectionEnd);if(i<0)i=ta.value.indexOf(q);if(i<0)return log('Sin coincidencias.','warn');ta.focus();ta.setSelectionRange(i,i+q.length);ta.scrollTop=(ta.value.slice(0,i).split('\n').length-5)*20;sync()},
+rep(){if(ta.readOnly)return;const q=$('q').value;if(q&&ta.value.slice(ta.selectionStart,ta.selectionEnd)===q){ta.setRangeText($('rp').value,ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}A.find()},
+repAll(){const q=$('q').value;if(ta.readOnly||!q)return log('Escribe qué buscar en un archivo de texto.','warn');const p=ta.value.split(q);ta.value=p.join($('rp').value);ta.oninput();log(p.length-1+' reemplazo(s).')}
+};
+function save(){try{localStorage.setItem('rdx-h',JSON.stringify(hist))}catch(e){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i)open(files[b.dataset.i]);else if(A[b.dataset.a]){try{await A[b.dataset.a]()}catch(x){scan(false,0);log('Error: '+x.message,'err')}}});
+['inF','inD'].forEach(i=>$(i).onchange=e=>{add(e.target.files).then(()=>e.target.value='')});
+document.querySelectorAll('label.btn').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter')l.click()});
+const d=$('drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');add(e.dataTransfer.files)};
+const c=$('fx'),x=c.getContext('2d'),P=Array.from({length:45},()=>[Math.random(),Math.random(),Math.random()*.0009+.0002]);
+(function draw(){c.width=innerWidth;c.height=innerHeight;x.fillStyle=x.strokeStyle='#ff0000';for(const p of P){p[1]=(p[1]+1-p[2])%1;const X=p[0]*c.width,Y=p[1]*c.height;x.globalAlpha=.8;x.fillRect(X,Y,2,2);x.globalAlpha=.18;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+p[2]*60000);x.stroke()}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)})();
+stats();paint();log('Sistema listo. Los archivos se procesan en tu navegador y nunca se ejecutan.');
+})();
+</script></body></html>
